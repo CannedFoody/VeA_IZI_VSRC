@@ -47,7 +47,14 @@ public class SecurityConfig {
 				.requestMatchers("/admin/**").hasAuthority("ADMIN")
 				.requestMatchers("/User/**").permitAll()
 				.requestMatchers("/api/**").permitAll());
-		http.formLogin(auth->auth.permitAll());
+		http.formLogin(form -> form
+				.loginPage("/login")
+				.defaultSuccessUrl("/admin/kpi/show/all", true)
+				.failureUrl("/login?error")
+				.permitAll());
+		http.logout(logout -> logout
+				.logoutSuccessUrl("/login?logout")
+				.permitAll());
 		
 		return http.build();
 	}
