@@ -49,7 +49,7 @@ public class SecurityConfig {
 				.requestMatchers("/api/**").permitAll());
 		http.formLogin(form -> form
 				.loginPage("/login")
-				.defaultSuccessUrl("/admin/kpi/show/all", true)
+				.successHandler(new RoleBasedSuccessHandler())
 				.failureUrl("/login?error")
 				.permitAll());
 		http.logout(logout -> logout
