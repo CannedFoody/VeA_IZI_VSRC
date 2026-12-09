@@ -46,7 +46,8 @@ public class SecurityConfig {
 				.requestMatchers("/admin/task/filter").authenticated()
 				.requestMatchers("/admin/**").hasAuthority("ADMIN")
 				.requestMatchers("/User/**").permitAll()
-				.requestMatchers("/api/**").permitAll());
+				.requestMatchers("/api/**").permitAll()
+				.requestMatchers("/register").permitAll());
 		http.formLogin(form -> form
 				.loginPage("/login")
 				.successHandler(new RoleBasedSuccessHandler())
