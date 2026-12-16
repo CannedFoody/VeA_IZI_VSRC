@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: white; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        .content { flex: 1; }
+        h1 { text-align: center; margin-top: 30px; font-size: 26px; font-weight: bold; }
+        h2 { font-size: 18px; margin: 30px 0 10px 0; }
+        .section { width: 90%; margin: 0 auto; }
+        .cards { display: flex; flex-wrap: wrap; gap: 15px; }
+        .card { flex: 1 1 160px; border: 1px solid #ddd; border-radius: 4px; padding: 15px; text-align: center; background: #f9f9f9; }
+        .card .num { font-size: 30px; font-weight: bold; }
+        .card .label { font-size: 13px; color: #444; margin-top: 4px; }
+        .card a { color: black; font-size: 13px; }
+        a.btn { display: inline-block; padding: 6px 12px; background: black; color: white; text-decoration: none; border-radius: 4px; font-size: 14px; margin: 3px; }
+        .footer { padding: 20px; font-size: 12px; color: #444; text-align: center; border-top: 1px solid #ddd; }
+    </style>
+</head>
+
+<body>
+
+<header style="display:flex;align-items:center;justify-content:space-between;padding:12px 25px;border-bottom:1px solid #ddd;">
+    <div style="display:flex;align-items:center;gap:15px;">
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;">Logo</div>
+        <div style="font-size:20px;font-weight:bold;">VeA SR Sistēma</div>
+    </div>
+
+    <nav style="display:flex;gap:25px;font-size:15px;">
+        <span>Access</span>
+        <span>Structure</span>
+        <span>KPI</span>
+        <span style="font-weight:bold;">ADMIN</span>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:15px;">
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit" style="font-size:18px;background:none;border:none;cursor:pointer;">↪</button>
+        </form>
+    </div>
+</header>
+
+<div class="content">
+    <h1>ADMIN PANEL</h1>
+
+    <div class="section">
+        <h2>Overview</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="num" th:text="${stats.userCount}"></div>
+                <div class="label">Users</div>
+                <a th:href="@{/admin/user/show/all}">View all</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.departmentCount}"></div>
+                <div class="label">Departments</div>
+                <a th:href="@{/admin/department/show/all}">View all</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.kpiCount}"></div>
+                <div class="label">KPIs</div>
+                <a th:href="@{/admin/kpi/show/all}">View all</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.taskCount}"></div>
+                <div class="label">Tasks</div>
+                <a th:href="@{/admin/task/show/all}">View all</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.pastDeadlineKpiCount}"></div>
+                <div class="label">KPIs past deadline</div>
+                <a th:if="${stats.pastDeadlineKpiCount > 0}" th:href="@{/admin/kpi/filter/deadline/passed}">View</a>
+            </div>
+        </div>
+
+        <h2>Users by role</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="num" th:text="${stats.adminCount}"></div>
+                <div class="label">Admins</div>
+                <a th:if="${stats.adminCount > 0}" th:href="@{/admin/user/filter/role/Admin}">View</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.departmentHeadCount}"></div>
+                <div class="label">Department heads</div>
+                <a th:if="${stats.departmentHeadCount > 0}" th:href="@{/admin/user/filter/role/DepartmentHead}">View</a>
+            </div>
+            <div class="card">
+                <div class="num" th:text="${stats.workerCount}"></div>
+                <div class="label">Workers</div>
+                <a th:if="${stats.workerCount > 0}" th:href="@{/admin/user/filter/role/Worker}">View</a>
+            </div>
+        </div>
+
+        <h2>KPIs by status</h2>
+        <div class="cards">
+            <div class="card" th:each="e : ${stats.kpiByStatus}">
+                <div class="num" th:text="${e.value}"></div>
+                <div class="label" th:text="${e.key}"></div>
+                <a th:if="${e.value > 0}" th:href="@{/admin/kpi/filter/status/{s}(s=${e.key})}">View</a>
+            </div>
+        </div>
+
+        <h2>Tasks by status</h2>
+        <div class="cards">
+            <div class="card" th:each="e : ${stats.taskByStatus}">
+                <div class="num" th:text="${e.value}"></div>
+                <div class="label" th:text="${e.key}"></div>
+                <a th:if="${e.value > 0}" th:href="@{/admin/task/filter(status=${e.key})}">View</a>
+            </div>
+        </div>
+
+        <h2>Manage</h2>
+        <div>
+            <a class="btn" th:href="@{/admin/user/show/all}">Users</a>
+            <a class="btn" th:href="@{/admin/department/show/all}">Departments</a>
+            <a class="btn" th:href="@{/admin/departmenthead/show/all}">Department heads</a>
+            <a class="btn" th:href="@{/admin/kpi/show/all}">KPIs</a>
+            <a class="btn" th:href="@{/admin/task/show/all}">Tasks</a>
+            <a class="btn" th:href="@{/admin/task/filter}">Task filter</a>
+            <a class="btn" th:href="@{/admin/category/show/all}">Categories</a>
+            <a class="btn" th:href="@{/admin/subcategory/show/all}">Subcategories</a>
+            <a class="btn" th:href="@{/admin/project/show/all}">Projects</a>
+        </div>
+        <br><br>
+    </div>
+</div>
+
+<div class="footer">
+    <div>Director: Isaac Newton</div>
+    <div>Office Manager: Marie Curie</div>
+</div>
+
+</body>
+</html>

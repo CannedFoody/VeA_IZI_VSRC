@@ -24,6 +24,10 @@ public interface IKPIRepo extends CrudRepository<KPI, Long> {
     ArrayList<KPI> findByCategoryIs(Category category);
 
     ArrayList<KPI> findByCreator(User user);
+    
+    long countByStatus(KPIStatus status);
+    
+    long countByDeadlineBefore(LocalDate date);
 
     @Query("""
         SELECT k FROM KPI k

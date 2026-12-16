@@ -13,5 +13,7 @@ public interface IUserRepo extends CrudRepository<User, Long> {
 	ArrayList<User> findByDepartmentIdDepartment(long idDepartment);
 	
 	ArrayList<User> findByNameContainingIgnoreCaseOrSurnameContainingIgnoreCase(String name, String surname);
+	
+	long countByRole(String role);
 
 }

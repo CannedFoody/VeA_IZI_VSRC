@@ -40,6 +40,7 @@ public class SecurityConfig {
 	public SecurityFilterChain httpPermissions(HttpSecurity http) {
 		http.authorizeHttpRequests(
 				auth->auth
+				.requestMatchers("/error").permitAll()
 				.requestMatchers("/admin/kpi/show/all").permitAll()
 				.requestMatchers("/admin/kpi/add").hasAnyAuthority("ADMIN", "DHEAD")
 				.requestMatchers("/admin/department/add").hasAuthority("ADMIN")
@@ -47,7 +48,8 @@ public class SecurityConfig {
 				.requestMatchers("/admin/**").hasAuthority("ADMIN")
 				.requestMatchers("/User/**").permitAll()
 				.requestMatchers("/api/**").permitAll()
-				.requestMatchers("/register").permitAll());
+				.requestMatchers("/register").permitAll()
+				.requestMatchers("/admin/panel").hasAuthority("ADMIN"));
 		http.formLogin(form -> form
 				.loginPage("/login")
 				.successHandler(new RoleBasedSuccessHandler())
