@@ -21,10 +21,8 @@ public class RoleBasedSuccessHandler implements AuthenticationSuccessHandler {
 		String target;
 		if (roles.contains("ADMIN")) {
 			target = "/admin/panel";
-		} else if (roles.contains("DHEAD")) {
-			target = "/admin/kpi/show/all";
 		} else {
-			target = "/User/kpis";
+			target = "/home";
 		}
 
 		response.sendRedirect(request.getContextPath() + target);

@@ -1,6 +1,7 @@
 package eu.virac.vea_izi_vsrc.repo;
 
 import eu.virac.vea_izi_vsrc.model.Category;
+import eu.virac.vea_izi_vsrc.model.Department;
 import eu.virac.vea_izi_vsrc.model.Enums.KPIStatus;
 import eu.virac.vea_izi_vsrc.model.KPI;
 import eu.virac.vea_izi_vsrc.model.User;
@@ -46,6 +47,17 @@ public interface IKPIRepo extends CrudRepository<KPI, Long> {
                           @Param("category") Category category,
                           @Param("creationDate") LocalDate creationDate,
                           @Param("deadline") LocalDate deadline);
+    
+    @Query("""
+        SELECT DISTINCT k FROM KPI k LEFT JOIN k.users u
+        WHERE k.creator = :user OR k.overlooker = :user OR u = :user
+    """)
+    ArrayList<KPI> findAllRelatedToUser(@Param("user") User user);
+    
+    @Query("""
+        SELECT k FROM KPI k
+        WHERE k.creator.department = :department OR k.overlooker.department = :department
+    """)
+    ArrayList<KPI> findByDepartmentMembers(@Param("department") Department department);
 
 }
-

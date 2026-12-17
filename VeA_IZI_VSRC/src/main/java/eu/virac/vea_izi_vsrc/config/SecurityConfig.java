@@ -41,10 +41,13 @@ public class SecurityConfig {
 		http.authorizeHttpRequests(
 				auth->auth
 				.requestMatchers("/error").permitAll()
+				.requestMatchers("/home").authenticated()
 				.requestMatchers("/admin/kpi/show/all").permitAll()
 				.requestMatchers("/admin/kpi/add").hasAnyAuthority("ADMIN", "DHEAD")
 				.requestMatchers("/admin/department/add").hasAuthority("ADMIN")
 				.requestMatchers("/admin/task/filter").authenticated()
+				.requestMatchers("/admin/kpi/update/**").authenticated()
+				.requestMatchers("/admin/task/update/**").authenticated()
 				.requestMatchers("/admin/**").hasAuthority("ADMIN")
 				.requestMatchers("/User/**").permitAll()
 				.requestMatchers("/api/**").permitAll()
