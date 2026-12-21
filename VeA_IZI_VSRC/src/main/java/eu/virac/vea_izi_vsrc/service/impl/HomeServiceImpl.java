@@ -1,7 +1,9 @@
 package eu.virac.vea_izi_vsrc.service.impl;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -50,9 +52,13 @@ public class HomeServiceImpl implements IHomeService {
 
 		LocalDate today = LocalDate.now();
 
-		long openPastDeadline = kpis.stream().filter(k -> isOpen(k.getStatus()) && k.getDeadline().isBefore(today)).count();
+		long openPastDeadline = kpis.stream().filter(k -> isOpen(k.getStatus()) && k.getDeadline().isBefore(today))
+				.count();
 
 		long tasksInProgress = tasks.stream().filter(t -> t.getStatus() == TaskStatus.InProgress).count();
+
+		Map<Long, String> deadlineNotes = new HashMap<>();
+		addDeadlineNotes(deadlineNotes, kpis, today);
 
 		Map<String, Object> data = new LinkedHashMap<>();
 		data.put("profile", user);
@@ -61,9 +67,12 @@ public class HomeServiceImpl implements IHomeService {
 		data.put("kpiCount", (long) kpis.size());
 		data.put("openPastDeadlineCount", openPastDeadline);
 		data.put("tasksInProgressCount", tasksInProgress);
+		data.put("deadlineNotes", deadlineNotes);
 
 		if ("DepartmentHead".equals(user.getRole()) && user.getDepartment() != null) {
-			data.put("departmentKpis", kpiRepo.findByDepartmentMembers(user.getDepartment()));
+			ArrayList<KPI> departmentKpis = kpiRepo.findByDepartmentMembers(user.getDepartment());
+			addDeadlineNotes(deadlineNotes, departmentKpis, today);
+			data.put("departmentKpis", departmentKpis);
 		}
 
 		return data;
@@ -71,5 +80,25 @@ public class HomeServiceImpl implements IHomeService {
 
 	private boolean isOpen(KPIStatus status) {
 		return status == KPIStatus.InProgress || status == KPIStatus.NeedChanges;
+	}
+
+	private void addDeadlineNotes(Map<Long, String> notes, ArrayList<KPI> kpis, LocalDate today) {
+		for (KPI k : kpis) {
+			if (!isOpen(k.getStatus())) {
+				notes.put(k.getIdKPI(), "");
+				continue;
+			}
+
+			long days = ChronoUnit.DAYS.between(today, k.getDeadline());
+			String note;
+			if (days > 0) {
+				note = "(" + days + (days == 1 ? " day" : " days") + " left)";
+			} else if (days == 0) {
+				note = "(due today)";
+			} else {
+				note = "(overdue by " + (-days) + (days == -1 ? " day" : " days") + ")";
+			}
+			notes.put(k.getIdKPI(), note);
+		}
 	}
 }

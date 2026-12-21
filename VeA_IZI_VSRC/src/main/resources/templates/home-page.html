@@ -6,18 +6,22 @@
     <style>
         body { font-family: Arial, sans-serif; background: white; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
         .content { flex: 1; }
-        h1 { text-align: center; margin-top: 30px; font-size: 26px; font-weight: bold; }
-        h2 { font-size: 18px; margin: 30px 0 10px 0; }
-        .sub { text-align: center; color: #444; font-size: 14px; margin-top: -10px; }
-        .section { width: 90%; margin: 0 auto; }
-        .cards { display: flex; flex-wrap: wrap; gap: 15px; }
-        .card { flex: 1 1 160px; border: 1px solid #ddd; border-radius: 4px; padding: 15px; text-align: center; background: #f9f9f9; }
-        .card .num { font-size: 30px; font-weight: bold; }
-        .card .label { font-size: 13px; color: #444; margin-top: 4px; }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th, td { border: 1px solid #ddd; padding: 10px; } th { background: #f5f5f5; }
-        a.btn { display: inline-block; padding: 6px 12px; background: black; color: white; text-decoration: none; border-radius: 4px; font-size: 14px; }
-        .empty { color: #444; font-size: 14px; }
+        .banner { background: #f5f5f5; text-align: center; padding: 28px 0; }
+        .banner h1 { margin: 0; font-size: 40px; font-weight: bold; }
+        .banner .dept { margin-top: 8px; font-size: 22px; color: #777; }
+        .section { width: 92%; margin: 40px auto 0 auto; }
+        .section h2 { margin: 0; font-size: 18px; }
+        .section .subtitle { margin: 4px 0 20px 0; font-size: 14px; color: #777; }
+        .search { width: 250px; padding: 9px 16px; border: none; border-radius: 20px; background: #ece6f0; font-size: 14px; margin-bottom: 20px; box-sizing: border-box; }
+        .item { position: relative; border: 1px solid #ddd; border-radius: 4px; padding: 14px 16px; margin-bottom: 14px; }
+        .item .title { font-size: 17px; }
+        .item .meta { font-size: 12px; color: #777; margin-top: 4px; }
+        .item .date { font-size: 13px; margin-top: 10px; }
+        .item .actions { margin-top: 12px; }
+        .pill { position: absolute; top: 14px; right: 16px; background: #ece6f0; border: 1px solid #79747e; border-radius: 999px; padding: 3px 12px; font-size: 12px; }
+        a.btn { display: inline-block; padding: 6px 12px; background: black; color: white; text-decoration: none; border-radius: 4px; font-size: 14px; margin-right: 6px; }
+        .more { border: 1px solid #ddd; border-radius: 4px; padding: 14px 16px; margin-bottom: 14px; }
+        .empty { color: #777; font-size: 14px; }
         .footer { padding: 20px; font-size: 12px; color: #444; text-align: center; border-top: 1px solid #ddd; }
     </style>
 </head>
@@ -25,123 +29,127 @@
 <body>
 
 <header style="display:flex;align-items:center;justify-content:space-between;padding:12px 25px;border-bottom:1px solid #ddd;">
-	<div style="display:flex;align-items:center;gap:15px;">
-	    <div style="width:40px;height:40px;border-radius:50%;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;">Logo</div>
-	    <div style="font-size:20px;font-weight:bold;">VeA SR Sistēma</div>
-	</div>
+    <div style="display:flex;align-items:center;gap:15px;">
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;">Logo</div>
+        <div style="font-size:20px;font-weight:bold;">VeA SR Sistēma</div>
+    </div>
 
-	<nav style="display:flex;gap:25px;font-size:15px;">
-	    <span>Access</span>
-	    <span>Structure</span>
-	    <span>KPI</span>
-	    <span style="font-weight:bold;">USER</span>
-	</nav>
+    <nav style="display:flex;gap:25px;font-size:15px;">
+        <span>Access</span>
+        <span>Structure</span>
+        <span>KPI</span>
+        <span style="font-weight:bold;">ADMIN</span>
+    </nav>
 
-	<div style="display:flex;align-items:center;gap:15px;">
-	    <form th:action="@{/logout}" method="post" style="margin:0;">
-	        <button type="submit" style="font-size:18px;background:none;border:none;cursor:pointer;">↪</button>
-	    </form>
-	</div>
+    <div style="display:flex;align-items:center;gap:15px;">
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit" style="font-size:18px;background:none;border:none;cursor:pointer;">↪</button>
+        </form>
+    </div>
 </header>
 
 <div class="content">
-    <h1 th:text="'Welcome, ' + ${profile.name} + ' ' + ${profile.surname}"></h1>
-    <p class="sub">
-        <span th:text="${profile.role}"></span>
-        <span th:if="${profile.department != null}" th:text="'· ' + ${profile.department.name}"></span>
-    </p>
 
-    <div class="section">
-        <h2>Summary</h2>
-        <div class="cards">
-            <div class="card">
-                <div class="num" th:text="${kpiCount}"></div>
-                <div class="label">My KPIs</div>
-            </div>
-            <div class="card">
-                <div class="num" th:text="${openPastDeadlineCount}"></div>
-                <div class="label">Open KPIs past deadline</div>
-            </div>
-            <div class="card">
-                <div class="num" th:text="${tasksInProgressCount}"></div>
-                <div class="label">Tasks in progress</div>
-            </div>
-        </div>
-
-        <h2>My KPIs</h2>
-        <p class="empty" th:if="${#lists.isEmpty(kpis)}">You have no KPIs yet.</p>
-        <table th:if="${!#lists.isEmpty(kpis)}">
-            <tr>
-                <th>Title</th>
-                <th>My part</th>
-                <th>Category</th>
-                <th>Deadline</th>
-                <th>Status</th>
-                <th></th>
-            </tr>
-            <tr th:each="k : ${kpis}">
-                <td th:text="${k.title}"></td>
-                <td th:text="${k.creator.idUser == profile.idUser ? 'Creator' : (k.overlooker.idUser == profile.idUser ? 'Overlooker' : 'Assigned')}"></td>
-                <td th:text="${k.category.name}"></td>
-                <td th:text="${k.deadline}"></td>
-                <td th:text="${k.status}"></td>
-				<td>
-				    <a class="btn" th:href="@{/User/kpis/{id}(id=${k.idKPI})}">View</a>
-				    <a class="btn"
-				       th:if="${k.creator.idUser == profile.idUser or k.overlooker.idUser == profile.idUser}"
-				       th:href="@{/admin/kpi/update/{id}(id=${k.idKPI})}">Edit</a>
-				</td>
-            </tr>
-        </table>
-
-        <h2>My tasks</h2>
-        <p class="empty" th:if="${#lists.isEmpty(tasks)}">There are no tasks under your KPIs.</p>
-        <table th:if="${!#lists.isEmpty(tasks)}">
-            <tr>
-                <th>Title</th>
-                <th>KPI</th>
-                <th>Status</th>
-                <th></th>
-            </tr>
-            <tr th:each="t : ${tasks}">
-                <td th:text="${t.title}"></td>
-                <td th:text="${t.kpi?.title}"></td>
-                <td th:text="${t.status}"></td>
-				<td>
-				    <a class="btn" th:href="@{/User/tasks/{id}(id=${t.idTask})}">View</a>
-				    <a class="btn" th:href="@{/admin/task/update/{id}(id=${t.idTask})}">Edit</a>
-				</td>
-            </tr>
-        </table>
-
-        <div th:if="${departmentKpis != null}">
-            <h2>My department's KPIs</h2>
-            <p class="empty" th:if="${#lists.isEmpty(departmentKpis)}">No KPIs in your department yet.</p>
-            <table th:if="${!#lists.isEmpty(departmentKpis)}">
-                <tr>
-                    <th>Title</th>
-                    <th>Creator</th>
-                    <th>Overlooker</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
-                </tr>
-                <tr th:each="k : ${departmentKpis}">
-                    <td th:text="${k.title}"></td>
-                    <td th:text="${k.creator.name + ' ' + k.creator.surname}"></td>
-                    <td th:text="${k.overlooker.name + ' ' + k.overlooker.surname}"></td>
-                    <td th:text="${k.deadline}"></td>
-                    <td th:text="${k.status}"></td>
-                </tr>
-            </table>
-        </div>
-        <br><br>
+    <div class="banner">
+        <h1 th:text="${profile.name} + ' ' + ${profile.surname}"></h1>
+        <div class="dept" th:text="${profile.department != null ? profile.department.name : profile.role}"></div>
     </div>
+
+    <!-- MY KPIs -->
+    <div class="section">
+        <h2>My KPIs</h2>
+        <p class="subtitle">KPIs you created, oversee or are assigned to</p>
+
+        <input class="search" type="text" placeholder="Search..." oninput="filterList(this, 'kpi-list')">
+
+        <div id="kpi-list">
+            <p class="empty" th:if="${#lists.isEmpty(kpis)}">You have no KPIs yet.</p>
+
+            <div class="item" th:each="k : ${kpis}">
+                <div class="title" th:text="${k.title}"></div>
+                <div class="meta"
+                     th:text="${k.category.name} + ' · ' + ${k.creator.idUser == profile.idUser ? 'Creator' : (k.overlooker.idUser == profile.idUser ? 'Overlooker' : 'Assigned')}"></div>
+                <div class="date" th:text="'Deadline ' + ${k.deadline} + ' ' + ${deadlineNotes[k.idKPI]}"></div>
+                <span class="pill" th:text="${k.status}"></span>
+                <div class="actions">
+                    <a class="btn"
+                       th:if="${k.creator.idUser == profile.idUser or k.overlooker.idUser == profile.idUser}"
+                       th:href="@{/admin/kpi/update/{id}(id=${k.idKPI})}">Edit</a>
+                    <a class="btn" th:href="@{/User/kpis/{id}(id=${k.idKPI})}">View</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="more">
+            <a class="btn" th:href="@{/User/kpis}">Browse all KPIs</a>
+        </div>
+    </div>
+
+    <!-- MY TASKS -->
+    <div class="section">
+        <h2>My tasks</h2>
+        <p class="subtitle">Tasks under your KPIs</p>
+
+        <input class="search" type="text" placeholder="Search..." oninput="filterList(this, 'task-list')">
+
+        <div id="task-list">
+            <p class="empty" th:if="${#lists.isEmpty(tasks)}">There are no tasks under your KPIs.</p>
+
+            <div class="item" th:each="t : ${tasks}">
+                <div class="title" th:text="${t.title}"></div>
+                <div class="meta" th:text="${t.kpi?.title ?: '-'} + ' · ' + ${t.subCategory?.title ?: '-'}"></div>
+                <span class="pill" th:text="${t.status}"></span>
+                <div class="actions">
+                    <a class="btn" th:href="@{/admin/task/update/{id}(id=${t.idTask})}">Edit</a>
+                    <a class="btn" th:href="@{/User/tasks/{id}(id=${t.idTask})}">View</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="more">
+            <a class="btn" th:href="@{/User/tasks}">Browse all tasks</a>
+        </div>
+    </div>
+
+    <!-- DEPARTMENT KPIs (only for department heads) -->
+    <div class="section" th:if="${departmentKpis != null}">
+        <h2>My department's KPIs</h2>
+        <p class="subtitle">KPIs created or overseen by people in your department</p>
+
+        <input class="search" type="text" placeholder="Search..." oninput="filterList(this, 'dept-list')">
+
+        <div id="dept-list">
+            <p class="empty" th:if="${#lists.isEmpty(departmentKpis)}">No KPIs in your department yet.</p>
+
+            <div class="item" th:each="k : ${departmentKpis}">
+                <div class="title" th:text="${k.title}"></div>
+                <div class="meta" th:text="${k.creator.name + ' ' + k.creator.surname} + ' → ' + ${k.overlooker.name + ' ' + k.overlooker.surname}"></div>
+                <div class="date" th:text="'Deadline ' + ${k.deadline} + ' ' + ${deadlineNotes[k.idKPI]}"></div>
+                <span class="pill" th:text="${k.status}"></span>
+                <div class="actions">
+                    <a class="btn" th:href="@{/User/kpis/{id}(id=${k.idKPI})}">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br><br>
 </div>
 
 <div class="footer">
     <div>Director: Isaac Newton</div>
     <div>Office Manager: Marie Curie</div>
 </div>
+
+<script>
+    // Client side search
+    function filterList(input, listId) {
+        var query = input.value.toLowerCase();
+        document.querySelectorAll('#' + listId + ' .item').forEach(function (item) {
+            item.style.display = item.textContent.toLowerCase().indexOf(query) > -1 ? '' : 'none';
+        });
+    }
+</script>
 
 </body>
 </html>
